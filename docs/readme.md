@@ -6,6 +6,8 @@ Marbloon is an API for collecting logging and metrics data according to the [Ope
 
 Marbloon exposes a [gRPC](https://grpc.io/) interface for receiving telemetry data. Collected logs and metrics are persisted in a [MongoDB](https://www.mongodb.com/docs/) database for storage and later analysis.
 
+The gRPC service uses protocol buffer definitions from the [OpenTelemetry Protocol repository, v1.12.0](https://github.com/open-telemetry/opentelemetry-proto/tree/v1.12.0).
+
 The core data flow is:
 
 1. An instrumented application emits OpenTelemetry logs and metrics.

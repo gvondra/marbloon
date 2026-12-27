@@ -2,5 +2,6 @@
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />
   </Folder>
+  <Project Path="Service/Service.csproj" Id="97c23366-b1a9-4d1a-a6b9-b644decaf648" />
   <Project Path="TestHarness/TestHarness.csproj" />
 </Solution>

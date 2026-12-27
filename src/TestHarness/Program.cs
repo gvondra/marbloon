@@ -13,16 +13,24 @@ namespace Marbloon.TestHarness
     {
         public static Task<int> Main(string[] args)
         {
-            ILoggerFactory loggerFactory = LoggerFactory.Create(builder =>
+            using (ILoggerFactory loggerFactory = LoggerFactory.Create(builder =>
             {
-                builder.AddOpenTelemetry(logging => logging.AddConsoleExporter());
-            });
+                builder.AddOpenTelemetry(logging =>
+                {
+                    logging.AddConsoleExporter();
+                    logging.AddOtlpExporter(otlpConfig =>
+                    {
+                        otlpConfig.Endpoint = new Uri(@"https://localhost:5115");
+                    });
+                });
+            }))
+            {
+                ILogger logger = loggerFactory.CreateLogger("Program");
+                logger.LogInformation("Test logging");
 
-            ILogger logger = loggerFactory.CreateLogger("Program");
-            logger.LogInformation("Test logging");
-
-            TestMetrics(logger);
-            TestTraces(logger);
+                TestMetrics(logger);
+                TestTraces(logger);
+            }
 
             return Task.FromResult(0);
         }

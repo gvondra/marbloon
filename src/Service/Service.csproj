@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<RootNamespace>Marbloon.Service</RootNamespace>
+		<AssemblyName>Marbloon</AssemblyName>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <Compile Remove="Services\GreeterService.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Grpc.AspNetCore" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Using Include="System" />
+		<Using Include="System.Threading.Tasks" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Include="Services\GreeterService.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Protobuf Include="opentelemetry/proto/**/*.proto"
+				  Exclude="opentelemetry/proto/**/v1development/**/*.proto"
+				  GrpcServices="Server" />
+	</ItemGroup>
+</Project>
